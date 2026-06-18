@@ -1,0 +1,22 @@
+# Python
+backend/.venv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+backend/.env
+.env
+
+# Database
+*.db
+backend/taskflow.db
+
+# Node
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
