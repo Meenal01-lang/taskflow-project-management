@@ -1,136 +1,361 @@
-# TaskFlow - Full-Stack Project Management Tool
+# 🚀 TaskFlow – Project Management Tool
 
-TaskFlow is a production-ready, full-stack Project Management application tailored for students, freshers, and small teams. It simplifies task management and project organization with a modern SaaS-style dashboard, interactive performance analytics, and a column-based Kanban board.
-
-## 🚀 Tech Stack
-
-- **Frontend**: React (v19), TypeScript, Tailwind CSS (v4), React Router (v7), Axios, Recharts
-- **Backend**: FastAPI, Python (3.12+), SQLAlchemy ORM, JWT Authentication
-- **Database**: SQLite (default for development), PostgreSQL (production-ready)
-- **Deployment**: Vercel (Frontend), Render (Backend)
+A modern full-stack project management platform that helps individuals and teams organize projects, manage tasks, track progress, and improve productivity through an intuitive Kanban workflow and analytics dashboard.
 
 ---
 
-## 📂 Project Architecture
+## 📌 Overview
 
+TaskFlow is a full-stack project management application inspired by tools like Trello and Jira.
+
+It enables users to create projects, organize tasks, monitor deadlines, track completion progress, and visualize productivity metrics through interactive dashboards.
+
+The platform is designed with a clean user experience, secure authentication, and scalable architecture suitable for real-world task management.
+
+---
+
+## ✨ Features
+
+### 🔐 Authentication & Security
+
+* User Registration & Login
+* JWT-based Authentication
+* Protected Routes
+* Secure Password Hashing
+* Session Persistence
+
+---
+
+### 📁 Project Management
+
+Users can:
+
+* Create Projects
+* Update Project Details
+* Delete Projects
+* Track Project Status
+* Monitor Project Progress
+
+Project Status:
+
+* Planning
+* Active
+* Completed
+
+---
+
+### ✅ Task Management
+
+Users can:
+
+* Create Tasks
+* Edit Tasks
+* Delete Tasks
+* Assign Priorities
+* Set Due Dates
+* Track Completion Status
+
+Task Status:
+
+* Todo
+* In Progress
+* Done
+
+Task Priorities:
+
+* Low
+* Medium
+* High
+
+---
+
+### 📋 Kanban Board
+
+Interactive task workflow with:
+
+* Todo Column
+* In Progress Column
+* Done Column
+
+Tasks can be moved between stages for seamless workflow management.
+
+---
+
+### 🔍 Search & Filters
+
+* Search Tasks
+* Filter by Project
+* Filter by Status
+* Filter by Priority
+* Sort by Due Date
+
+---
+
+### 📊 Analytics Dashboard
+
+Visualize productivity using:
+
+* Task Status Distribution
+* Priority Distribution
+* Monthly Task Completion Trends
+* Project Progress Metrics
+* Productivity Insights
+
+Powered by Recharts.
+
+---
+
+### 🔔 Notifications
+
+* Upcoming Deadlines
+* Overdue Tasks
+* Project Completion Alerts
+
+---
+
+### 👤 Profile Management
+
+* Update User Profile
+* Change Password
+* Manage Account Settings
+
+---
+
+### 🌙 Modern User Experience
+
+* Responsive Design
+* Mobile Friendly
+* Dark Mode Support
+* Dashboard Widgets
+* Loading States
+* Success Notifications
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React
+* TypeScript
+* Tailwind CSS
+* React Router
+* Axios
+* Recharts
+
+### Backend
+
+* FastAPI
+* Python
+* SQLAlchemy
+* JWT Authentication
+
+### Database
+
+* PostgreSQL
+
+### Deployment
+
+* Vercel (Frontend)
+* Render (Backend)
+
+---
+
+## 🏗️ System Architecture
+
+```text
+Frontend (React + TypeScript)
+            │
+            ▼
+      FastAPI Backend
+            │
+ ┌──────────┴──────────┐
+ ▼                     ▼
+PostgreSQL        JWT Auth
+(Database)       Security Layer
 ```
-taskflow/
-├── backend/                  # FastAPI Backend Workspace
-│   ├── app/
-│   │   ├── routers/          # API Route Controllers
-│   │   │   ├── auth.py       # JWT Login & Registration
-│   │   │   ├── projects.py   # Project CRUD Operations
-│   │   │   ├── tasks.py      # Task CRUD & Status updates
-│   │   │   ├── analytics.py  # Performance metrics compiles
-│   │   │   └── users.py      # Profile updates & Password change
-│   │   ├── auth.py           # JWT generation & verification middleware
-│   │   ├── config.py         # App settings & dotenv bindings
-│   │   ├── database.py       # SQLAlchemy Session configurations
-│   │   ├── main.py           # FastAPI entry point
-│   │   ├── models.py         # SQLAlchemy DB models mapping
-│   │   └── schemas.py        # Pydantic data validation schemas
-│   ├── .env                  # Configuration variables
-│   ├── requirements.txt      # Backend Python dependencies
-│   └── schema.sql            # PostgreSQL schema definition
-├── frontend/                 # React Frontend Workspace
-│   ├── src/
-│   │   ├── components/       # Reusable layout UI components
-│   │   ├── context/          # State providers (AuthContext)
-│   │   ├── pages/            # View pages (Dashboard, Kanban, etc.)
-│   │   ├── services/         # Axios API client interceptor
-│   │   ├── App.tsx           # Router configuration & protected layout
-│   │   ├── index.css         # Tailwind directives & Inter fonts
-│   │   └── main.tsx          # React application entry point
-│   ├── package.json          # Frontend packages & scripts
-│   └── vite.config.ts        # Vite configuration with Tailwind
-└── README.md                 # Project workspace documentation
-```
 
 ---
 
-## ⚙️ Setup and Execution
+## 📊 Core Modules
 
-### Prerequisites
-- Node.js (v18+)
-- Python (3.10+)
+### Dashboard
 
-### 1. Backend Setup
-1. Navigate to the `backend` folder:
-   ```bash
-   cd backend
-   ```
-2. Create and activate a Python virtual environment:
-   ```bash
-   python -m venv .venv
-   # On Windows:
-   .venv\Scripts\activate
-   # On macOS/Linux:
-   source .venv/bin/activate
-   ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Verify your `.env` configuration exists. The backend automatically creates a local SQLite database (`taskflow.db`) if not already present.
-5. Start the FastAPI development server:
-   ```bash
-   fastapi dev app/main.py
-   # Or using uvicorn:
-   uvicorn app.main:app --reload --port 8000
-   ```
-6. The backend will be online at `http://localhost:8000`. You can inspect raw endpoints using the interactive Swagger UI at `http://localhost:8000/docs`.
-
-### 2. Frontend Setup
-1. Open a new terminal and navigate to the `frontend` folder:
-   ```bash
-   cd frontend
-   ```
-2. Install packages:
-   ```bash
-   npm install
-   ```
-3. Launch the Vite development server:
-   ```bash
-   npm run dev
-   ```
-4. Open the application in your browser at `http://localhost:5173`.
-
----
-
-## 📡 API Overview
-
-### Authentication
-- `POST /api/auth/register` - Register a new user
-- `POST /api/auth/login` - Login to obtain a JWT token
-- `GET /api/auth/me` - Fetch the current user details
+* Project Overview
+* Task Statistics
+* Progress Tracking
+* Productivity Insights
 
 ### Projects
-- `GET /api/projects` - List all projects owned by the user
-- `POST /api/projects` - Create a new project workspace
-- `GET /api/projects/{id}` - Fetch project details and task listings
-- `PUT /api/projects/{id}` - Update project properties
-- `DELETE /api/projects/{id}` - Delete project workspace (cascades tasks)
+
+* Project CRUD Operations
+* Status Management
+* Progress Monitoring
 
 ### Tasks
-- `POST /api/projects/{id}/tasks` - Add a task under a project
-- `PUT /api/tasks/{id}` - Modify task details
-- `PUT /api/tasks/{id}/status` - Move a task between Kanban columns
-- `DELETE /api/tasks/{id}` - Delete a task
-- `GET /api/tasks/export` - Export all user tasks to CSV format
 
-### Analytics & Activity
-- `GET /api/analytics` - Compile dashboard summary metrics and charts
-- `GET /api/activities` - Retrieve the recent activity feed logs
+* Task CRUD Operations
+* Kanban Workflow
+* Priority Management
+* Deadline Tracking
+
+### Analytics
+
+* Completion Trends
+* Priority Analysis
+* Status Distribution
 
 ### Profile
-- `PUT /api/users/profile` - Update username or email
-- `PUT /api/users/password` - Update user password
+
+* User Settings
+* Password Updates
+* Account Management
 
 ---
 
-## 🛡️ Key Features Walkthrough
+## 🗄️ Database Design
 
-1. **JWT Session Interceptor**: Requests to the backend are automatically intercepted by Axios (`src/services/api.ts`), attaching the JWT token stored in local storage.
-2. **Native HTML5 Drag and Drop**: Tasks can be dragged across Todo, In Progress, and Done columns on the Kanban board. Drops immediately update the database using `/api/tasks/{id}/status` for smooth performance.
-3. **Workspace Alerts**: The top navbar checks for deadlines and overdue tasks, compiling active notifications with warning states.
-4. **CSV Exporter**: Generates a download of task attributes directly inside your project board or logs a spreadsheet of all workspace items.
+### Users
+
+* id
+* username
+* email
+* password_hash
+* created_at
+
+### Projects
+
+* id
+* user_id
+* name
+* description
+* status
+* start_date
+* end_date
+
+### Tasks
+
+* id
+* project_id
+* title
+* description
+* priority
+* status
+* due_date
+* created_at
+
+---
+
+## ⚙️ Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/your-username/taskflow-project-management.git
+cd taskflow-project-management
+```
+
+---
+
+### Backend Setup
+
+```bash
+cd backend
+
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+pip install -r requirements.txt
+
+uvicorn app.main:app --reload
+```
+
+Backend runs on:
+
+```text
+http://localhost:8000
+```
+
+---
+
+### Frontend Setup
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Frontend runs on:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 🔑 Environment Variables
+
+Create a `.env` file inside the backend folder:
+
+```env
+DATABASE_URL=your_database_url
+SECRET_KEY=your_secret_key
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+```
+
+---
+
+## 📸 Screenshots
+
+### Dashboard
+
+### Projects Page
+
+### Kanban Board
+
+### Analytics Dashboard
+
+---
+
+## 🎯 Key Highlights
+
+* Full-Stack Development
+* RESTful API Architecture
+* JWT Authentication
+* PostgreSQL Database Design
+* Kanban Workflow Implementation
+* Interactive Data Visualization
+* Responsive UI/UX
+* Production-Ready Architecture
+
+---
+
+## 🚀 Future Enhancements
+
+* Team Collaboration
+* Task Assignment
+* Real-Time Notifications
+* File Attachments
+* Activity Logs
+* Email Reminders
+* AI-Powered Productivity Insights
+
+---
+
+## 👩‍💻 Author
+
+**Meenal**
+
+B.Tech CSE (AI) | Full-Stack Developer | AI/ML Enthusiast
+
+GitHub: https://github.com/Meenal01-lang
+
+---
+
+⭐ If you found this project useful, consider giving it a star.
+
